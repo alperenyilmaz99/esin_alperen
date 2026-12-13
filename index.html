@@ -111,14 +111,11 @@ header h1{font-size:20px;line-height:1.05;margin:0;color:#fff;flex:1}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes hint{50%{transform:scale(1.1)}}
 #ghost{position:fixed;pointer-events:none;font-size:52px;transform:translate(-50%,-60%);z-index:50;display:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
-#trash{background:#7a4a1c url(img/tahta.jpg) center/260px;text-shadow:0 2px 2px rgba(0,0,0,.5);color:#fff;border-radius:14px;padding:6px 12px;font-weight:800;box-shadow:0 4px 0 #4a2a10,inset 0 0 0 2px #e9b06a;display:flex;align-items:center;justify-content:center;font-size:14px;min-height:48px}
-#trash.over{background:#c0392b}
 .foot{color:#cbbfd6;font-size:13px;text-align:center;margin:0}
 .foot button{background:none;color:#fff;text-decoration:underline;font-size:13px;padding:4px}
 </style>
 <div id="info"></div>
 <section id="boardWrap"><div id="board"></div></section>
-<div id="trash">🗑️ Fazla eşyayı buraya sürükle, sat</div>
 <p class="foot">Oynanabilir prototip · <button id="reset">Baştan başla</button></p>
 </div>
 <div id="ghost"></div>
@@ -313,7 +310,7 @@ function tapGen(i){
   const g=S.b[i].g;
   if(S.e<=0)return buyEnergy();
   const j=emptyNear(i);
-  if(j<0){info('Tahta dolu! Eşyaları birleştir ya da fazlasını <b>sat</b> kutusuna sürükle.');return}
+  if(j<0){info('Tahta dolu! Aynı eşyaları birleştirip yer aç.');return}
   if(S.e===EMAX)S.et=Date.now();
   S.e--;
   const l=Math.random()<.15?2:1;
@@ -427,19 +424,17 @@ window.addEventListener('pointermove',e=>{
   if(drag.moved){
     ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
     const t=document.elementFromPoint(e.clientX,e.clientY);
-    $('trash').classList.toggle('over',!!(t&&t.closest('#trash')));
     const b=t&&t.closest('.bub');
     if(lastTgt&&lastTgt!==b)lastTgt.classList.remove('tgt');
     if(b){b.classList.add('tgt');lastTgt=b}
   }
 });
 window.addEventListener('pointerup',e=>{
-  if(!drag)return;const d=drag;drag=null;ghost.style.display='none';$('trash').classList.remove('over');
+  if(!drag)return;const d=drag;drag=null;ghost.style.display='none';
   if(lastTgt){lastTgt.classList.remove('tgt');lastTgt=null}
   const x=S.b[d.i];if(!x)return render();
   if(!d.moved)return x.g?tapGen(d.i):select(d.i);
   const t=document.elementFromPoint(e.clientX,e.clientY);
-  if(t&&t.closest('#trash'))return sell(d.i);
   const b=t&&t.closest('.bub');
   if(b&&!x.g){
     const f=FIX.find(f=>f.k===b.dataset.f);
