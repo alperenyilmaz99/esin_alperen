@@ -8,8 +8,10 @@ Tarayıcıda çalışan birleştir‑onar (merge‑2) oyunu. Yıkık odayı, eş
 index.html            Oyunun tamamı (HTML + CSS + JavaScript)
 img/oda-yikik.jpg     Yıkık oda
 img/oda-yeni.jpg      Yenilenmiş oda
-img/aile-usuyor.webp  Anne ve kız (üşüyor)
-img/aile-mutlu.webp   Anne ve kız (mutlu)
+img/aile-usuyor.webp  Çift (üşüyor)
+img/aile-mutlu.webp   Çift (mutlu)
+img/tahta.jpg         Tahta dokusu
+img/ico/              Eşya ikonları (20 adet)
 ```
 
 Kurulum gerekmez, dış bağımlılık yoktur (yalnızca Google Fonts).

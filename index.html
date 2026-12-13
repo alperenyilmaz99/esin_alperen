@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Yıkık Ev: Birleştir ve Onar</title>
 <meta name="claude:search" content="A merge-2 home restoration game prototype in Turkish with painted illustrations. A cold, ruined room with a hole in the ceiling, broken window, rusty stove, torn bed and broken table is repaired piece by piece as players merge tools, materials, cleaning supplies and fabrics on a grid and drag them onto the room. A shivering mother and daughter cheer up as each part turns warm and new, like mobile merge renovation ad games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,8 @@
 :root{color-scheme:light dark;--pink:#e2367a;--ink:#13263a;--card:#fffaf2;--cell:#ecdcbf;--cell2:#e4d2b2;--wood:#c99a62}
 :root[data-theme=dark]{--card:#1d2a38;--ink:#eef3f8;--cell:#3a3129;--cell2:#332b24}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--card:#1d2a38;--ink:#eef3f8;--cell:#3a3129;--cell2:#332b24}}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 body{margin:0;font:16px/1.4 "Baloo 2",system-ui,sans-serif;color:var(--ink);background:#2a2230;overflow-x:clip;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 button{font:inherit;cursor:pointer;border:0}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -44,6 +45,7 @@ header h1{font-size:20px;line-height:1.05;margin:0;color:#fff;flex:1}
  background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(3px 3px at 80px 70px,#fff,transparent),radial-gradient(2px 2px at 140px 20px,#fff,transparent),radial-gradient(2.5px 2.5px at 190px 110px,#fff,transparent),radial-gradient(3px 3px at 50px 140px,#fff,transparent),radial-gradient(2px 2px at 120px 160px,#fff,transparent);
  background-size:200px 180px;animation:snow 5s linear infinite}
 @keyframes snow{to{background-position:30px 180px}}
+.bub .i{width:1.15em;height:1.15em}
 .bub{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);display:grid;place-items:center;font-size:clamp(20px,6vw,30px);cursor:pointer;padding:0;line-height:1;z-index:3}
 .bub::after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#fff}
 .bub .lv{position:absolute;right:-6px;top:-6px;background:#13263a;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:0 5px;line-height:1.5}
@@ -64,7 +66,8 @@ header h1{font-size:20px;line-height:1.05;margin:0;color:#fff;flex:1}
 .fx{position:fixed;left:0;top:0;pointer-events:none;z-index:70;line-height:1}
 .fx.e{filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
 .fx.dot{border-radius:50%}
-svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.15em;overflow:visible}
+.i{width:1em;height:1em;display:inline-block;vertical-align:-.15em;overflow:visible;object-fit:contain}
+#info .i{width:1.4em;height:1.4em;vertical-align:-.4em}
 .c svg.i{width:.95em;height:.95em}
 #hand{position:fixed;left:0;top:0;font-size:44px;pointer-events:none;z-index:80;display:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
 </style>
@@ -80,7 +83,7 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.15em;overflow:v
     <img src="img/oda-yikik.jpg" alt="Yıkık oda">
     <div id="layers"></div>
     <div id="snow"></div>
-    <div id="fam" class="cold"><img id="famImg" src="img/aile-usuyor.webp" alt="Anne ve kızı"></div>
+    <div id="fam" class="cold"><img id="famImg" src="img/aile-usuyor.webp" alt="Çift"></div>
     <div id="say"></div>
   </div>
   <div id="ptxt"></div>
@@ -90,24 +93,25 @@ svg.i{width:1em;height:1em;display:inline-block;vertical-align:-.15em;overflow:v
 </section>
 
 <style>
-#info{background:rgba(255,255,255,.94);color:#13263a;border-radius:12px;padding:5px 12px;font-size:14px;min-height:38px;line-height:1.5}
+#info{background:#fff3dc;color:#4a2a10;border:2px solid #e9b06a;border-radius:12px;padding:5px 12px;font-size:14px;min-height:38px;line-height:1.5}
 #info b{color:var(--pink)}
-#boardWrap{background:var(--wood);border-radius:18px;padding:6px;box-shadow:0 5px 0 #8f6639,inset 0 0 0 3px #e0b27a}
-#board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;touch-action:none}
-.c{aspect-ratio:1;border-radius:10px;background:var(--cell);display:grid;place-items:center;font-size:clamp(22px,7.5vw,36px);position:relative;line-height:1}
-.c:nth-child(odd){background:var(--cell2)}
+#boardWrap{background:#8a5524 url(img/tahta.jpg) center/320px;border-radius:18px;padding:7px;box-shadow:0 5px 0 #5a3414,inset 0 0 0 3px #e9b06a,inset 0 0 18px rgba(60,25,0,.5)}
+#board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;touch-action:none}
+.c{aspect-ratio:1;border-radius:12px;background:rgba(255,236,200,.55);box-shadow:inset 0 3px 6px rgba(90,45,10,.45),0 1px 0 rgba(255,230,190,.6);display:grid;place-items:center;font-size:clamp(22px,7.5vw,36px);position:relative;line-height:1}
+.c .i{width:1.25em;height:1.25em;filter:drop-shadow(0 3px 2px rgba(60,30,5,.45));pointer-events:none}
 .c.it{cursor:grab}
-.c .lv{position:absolute;left:3px;top:1px;font-size:10px;font-weight:800;color:#7a6a50;line-height:1.2}
-.c.gen{background:radial-gradient(circle,#ffe7a8,#f2b84b);box-shadow:inset 0 0 0 2px #fff8}
-.c.need{box-shadow:inset 0 0 0 3px #2aa84a}
+.c .lv{position:absolute;left:2px;top:2px;font-size:10px;font-weight:800;color:#fff;background:#7a4a1c;border-radius:99px;padding:0 4px;line-height:1.4;z-index:1}
+.c.gen{background:radial-gradient(circle,rgba(255,240,180,.95),rgba(242,184,75,.85));box-shadow:inset 0 0 0 2px #fff8,0 0 10px rgba(255,210,110,.8)}
+.c.gen .i{width:1.35em;height:1.35em}
+.c.need{box-shadow:inset 0 0 0 3px #3ec25e,0 0 10px rgba(62,194,94,.8)}
 .c.sel{outline:3px solid var(--pink);outline-offset:-2px}
 .c.hint{animation:hint 1s ease-in-out infinite}
 .c.drag{opacity:.25}
 .c.pop{animation:pop .3s ease-out}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes hint{50%{transform:scale(1.1)}}
-#ghost{position:fixed;pointer-events:none;font-size:46px;transform:translate(-50%,-60%);z-index:50;display:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
-#trash{background:#5a6b7d;color:#fff;border-radius:14px;padding:6px 12px;font-weight:800;box-shadow:0 4px 0 #3a4756;display:flex;align-items:center;justify-content:center;font-size:14px;min-height:48px}
+#ghost{position:fixed;pointer-events:none;font-size:52px;transform:translate(-50%,-60%);z-index:50;display:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+#trash{background:#7a4a1c url(img/tahta.jpg) center/260px;text-shadow:0 2px 2px rgba(0,0,0,.5);color:#fff;border-radius:14px;padding:6px 12px;font-weight:800;box-shadow:0 4px 0 #4a2a10,inset 0 0 0 2px #e9b06a;display:flex;align-items:center;justify-content:center;font-size:14px;min-height:48px}
 #trash.over{background:#c0392b}
 .foot{color:#cbbfd6;font-size:13px;text-align:center;margin:0}
 .foot button{background:none;color:#fff;text-decoration:underline;font-size:13px;padding:4px}
@@ -162,19 +166,21 @@ const ICO={
  coin:'<circle cx="32" cy="32" r="27" fill="#e9a530"/><circle cx="32" cy="32" r="21" fill="#ffd166" stroke="#d48a1c" stroke-width="3"/><path d="M32 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#e9a530"/>'
 };
 const COIN=I(ICO.coin);
+const PI=n=>`<img class="i" src="img/ico/${n}.webp" alt="" draggable="false">`;
 const CH={
-  alet:{g:I(ICO.g_alet),gn:'Alet kutusu',it:[ICO.vida,ICO.anahtar,ICO.cekic,ICO.testere,ICO.merdiven].map(I),nm:['Vida','İngiliz anahtarı','Çekiç','Testere','Merdiven']},
-  yapi:{g:I(ICO.g_yapi),gn:'El arabası',it:[ICO.tas,ICO.tugla,ICO.cam].map(I),nm:['Taş','Tuğla','Pencere camı']},
-  kumas:{g:I(ICO.g_kumas),gn:'Eşya kolisi',it:[ICO.iplik,ICO.yun,ICO.kumas,ICO.yatak].map(I),nm:['İplik','Yün','Kumaş','Yatak takımı']},
-  temiz:{g:I(ICO.g_temiz),gn:'Temizlik kovası',it:[ICO.kopuk,ICO.sunger,ICO.deterjan,ICO.supurge].map(I),nm:['Köpük','Sünger','Deterjan','Süpürge']}
+  alet:{g:PI('g_alet'),gn:'Alet kutusu',it:['vida','anahtar','cekic','testere','merdiven'].map(PI),nm:['Vida','İngiliz anahtarı','Çekiç','Testere','Merdiven']},
+  yapi:{g:PI('g_yapi'),gn:'El arabası',it:['tas','tugla','cam'].map(PI),nm:['Taş','Tuğla','Pencere camı']},
+  kumas:{g:PI('g_kumas'),gn:'Eşya kolisi',it:['iplik','yun','kumas','yatak'].map(PI),nm:['İplik','Yün','Kumaş','Yatak takımı']},
+  temiz:{g:PI('g_temiz'),gn:'Temizlik kovası',it:['kopuk','sunger','deterjan','supurge'].map(PI),nm:['Köpük','Sünger','Deterjan','Süpürge']}
 };
+const PRE=[...Object.values(CH)].flatMap(c=>[c.g,...c.it]);PRE.forEach(h=>{const m=h.match(/src="([^"]+)"/);if(m)new Image().src=m[1]});
 // Onarımlar: odadaki bölge (yüzde), baloncuk konumu, ihtiyaç, karakter sözü
 const FIX=[
   {k:'stove',n:'Sobayı onar',t:'alet',l:2,r:[75,44,17,28],b:[75,40],say:'Oh be, ısınıyoruz!'},
   {k:'window',n:'Pencereyi tak',t:'yapi',l:3,r:[32,36,18,20],b:[32,31],say:'Artık rüzgâr girmiyor!'},
   {k:'ceiling',n:'Tavanı kapat',t:'alet',l:3,r:[50,8,72,22],b:[58,11],say:'Kar yağmıyor artık!'},
   {k:'bed',n:'Yatağı yenile',t:'kumas',l:4,r:[21,62,27,19],b:[21,56],say:'Ne güzel bir yatak!'},
-  {k:'table',n:'Masayı onar',t:'alet',l:4,r:[82,72,22,25],b:[83,68],say:'Çay içelim mi anne?'},
+  {k:'table',n:'Masayı onar',t:'alet',l:4,r:[82,72,22,25],b:[83,68],say:'Hadi çay demleyelim!'},
   {k:'floor',n:'Odayı temizle',t:'temiz',l:4,r:[50,86,78,28],b:[19,85],say:'Pırıl pırıl oldu!'},
   {k:'walls',n:'Duvarları yenile',t:'alet',l:5,r:null,b:[62,30],say:'Burası artık bizim yuvamız!'}
 ];
@@ -453,7 +459,7 @@ $('modal').addEventListener('click',e=>{
 });
 $('reset').addEventListener('click',()=>sheet(`<h2>Baştan başla?</h2><p>Tüm ilerleme silinir.</p><div class="row"><button class="btn alt" data-x="close">Vazgeç</button><button class="btn" data-x="reset">Baştan başla</button></div>`));
 function intro(){
-  sheet(`<h2>Bu oda yıkılmak üzere 🏚️</h2><p>Anne ile küçük kızı karlı bir gecede bu soğuk odada kaldı. Tavandan kar yağıyor, soba bozuk.</p><p>Alttaki <b>alet kutusu, el arabası, eşya kolisi ve temizlik kovasına</b> dokun. Aynı iki eşyayı birleştir, odadaki baloncukta isteneni yapıp <b>baloncuğa sürükle</b> — oda parça parça yenilensin.</p><div class="row"><button class="btn" data-x="start">Hadi yardım edelim</button></div>`);
+  sheet(`<h2>Bu oda yıkılmak üzere 🏚️</h2><p>Genç bir çift karlı bir gecede bu soğuk odada kaldı. Tavandan kar yağıyor, soba bozuk.</p><p>Alttaki <b>alet kutusu, el arabası, eşya kolisi ve temizlik kovasına</b> dokun. Aynı iki eşyayı birleştir, odadaki baloncukta isteneni yapıp <b>baloncuğa sürükle</b> — oda parça parça yenilensin.</p><div class="row"><button class="btn" data-x="start">Hadi yardım edelim</button></div>`);
 }
 
 // yol gösteren el
@@ -486,6 +492,12 @@ function showHand(){
 window.addEventListener('pointerdown',resetIdle,true);
 
 $('coinI').innerHTML=COIN;
+// telefonda çift dokunma ve iki parmak yakınlaştırmasını engelle
+let lastTouch=0;
+document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouch<350&&!e.target.closest('input,textarea'))e.preventDefault();lastTouch=n},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 setInterval(energyUI,1000);
 if(warm())mood(true,0);
 render();hintNext();resetIdle();
