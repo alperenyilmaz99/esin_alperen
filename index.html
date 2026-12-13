@@ -134,6 +134,9 @@ header h1{font-size:20px;line-height:1.05;margin:0;color:#fff;flex:1}
 .btn{background:var(--pink);color:#fff;border-radius:12px;padding:6px 16px;font-weight:800;min-height:44px;box-shadow:0 3px 0 #9e1f52}
 .btn:disabled{background:#b8b0a2;box-shadow:0 3px 0 #8d8678;cursor:default}
 .btn.alt{background:#0e6aa3;box-shadow:0 3px 0 #0b4f7c}
+.sheet h2.love{color:var(--pink);font-size:34px;text-align:center;margin:4px 0 8px}
+.lovep{font-size:18px;text-align:center;font-weight:600;margin:0 0 12px}
+.how{font-size:14px;opacity:.8}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
 </style>
 <div id="modal"><div class="sheet" id="sheet"></div></div>
@@ -459,7 +462,7 @@ $('modal').addEventListener('click',e=>{
 });
 $('reset').addEventListener('click',()=>sheet(`<h2>Baştan başla?</h2><p>Tüm ilerleme silinir.</p><div class="row"><button class="btn alt" data-x="close">Vazgeç</button><button class="btn" data-x="reset">Baştan başla</button></div>`));
 function intro(){
-  sheet(`<h2>Bu oda yıkılmak üzere 🏚️</h2><p>Genç bir çift karlı bir gecede bu soğuk odada kaldı. Tavandan kar yağıyor, soba bozuk.</p><p>Alttaki <b>alet kutusu, el arabası, eşya kolisi ve temizlik kovasına</b> dokun. Aynı iki eşyayı birleştir, odadaki baloncukta isteneni yapıp <b>baloncuğa sürükle</b> — oda parça parça yenilensin.</p><div class="row"><button class="btn" data-x="start">Hadi yardım edelim</button></div>`);
+  sheet(`<h2 class="love">Seni çok seviyorum ❤️</h2><p class="lovep">İyi ki varsın. İyi ki hayatımdasın. Bu soğuk, yıkık odayı da seninle birlikte sıcacık bir yuvaya çevirelim.</p><p class="how">Alttaki <b>alet kutusu, el arabası, eşya kolisi ve temizlik kovasına</b> dokun. Aynı iki eşyayı birleştir, odadaki baloncukta isteneni yapıp <b>baloncuğa sürükle</b>. Oda parça parça yenilensin.</p><div class="row"><button class="btn" data-x="start">Hadi oynayalım</button></div>`);
 }
 
 // yol gösteren el
