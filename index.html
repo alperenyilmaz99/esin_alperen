@@ -63,7 +63,7 @@ header h1{font-size:20px;line-height:1.05;margin:0;color:#fff;flex:1}
 #pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd166,#2aa84a);transition:width .6s}
 #ba{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:2px 12px;font-weight:700;font-size:14px;min-height:32px;display:none;z-index:3}
 #scene.before .lay{opacity:0}
-.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:70;line-height:1}
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:120;line-height:1}
 .fx.e{filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
 .fx.dot{border-radius:50%}
 .i{width:1em;height:1em;display:inline-block;vertical-align:-.15em;overflow:visible;object-fit:contain}
@@ -136,7 +136,10 @@ header h1{font-size:20px;line-height:1.05;margin:0;color:#fff;flex:1}
 .btn.alt{background:#0e6aa3;box-shadow:0 3px 0 #0b4f7c}
 .sheet h2.love{color:var(--pink);font-size:34px;text-align:center;margin:4px 0 8px}
 .lovep{font-size:18px;text-align:center;font-weight:600;margin:0 0 12px}
-.how{font-size:14px;opacity:.8}
+.how{font-size:15px;opacity:.85;text-align:center}
+.lovep.q{font-size:20px;color:var(--pink);font-weight:800}
+.row.yes{justify-content:center}
+.row.yes .btn{font-size:18px;padding:8px 18px}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
 </style>
 <div id="modal"><div class="sheet" id="sheet"></div></div>
@@ -458,11 +461,15 @@ $('modal').addEventListener('click',e=>{
   if(x==='close')close();
   else if(x==='buy'){if(S.c>=20){S.c-=20;S.e+=30;close();render()}}
   else if(x==='reset'){S=fresh();sel=-1;close();mood(false,0);render();intro()}
+  else if(x==='yes'){const r=b.getBoundingClientRect(),p=[r.left+r.width/2,r.top];burst(p,{n:16,dist:130,txt:'❤️',size:24,dur:1200});burst(p,{n:24,dist:160,cols:['#e2367a','#ff8fab','#ffd166','#fff'],size:9,dur:1300,grav:60});setTimeout(howTo,D(700))}
   else if(x==='start'){close();hintNext();say('Çok üşüyoruz… Yardım eder misin?',3500)}
 });
 $('reset').addEventListener('click',()=>sheet(`<h2>Baştan başla?</h2><p>Tüm ilerleme silinir.</p><div class="row"><button class="btn alt" data-x="close">Vazgeç</button><button class="btn" data-x="reset">Baştan başla</button></div>`));
 function intro(){
-  sheet(`<h2 class="love">Seni çok seviyorum ❤️</h2><p class="lovep">İyi ki varsın. İyi ki hayatımdasın. Bu soğuk, yıkık odayı da seninle birlikte sıcacık bir yuvaya çevirelim.</p><p class="how">Alttaki <b>alet kutusu, el arabası, eşya kolisi ve temizlik kovasına</b> dokun. Aynı iki eşyayı birleştir, odadaki baloncukta isteneni yapıp <b>baloncuğa sürükle</b>. Oda parça parça yenilensin.</p><div class="row"><button class="btn" data-x="start">Hadi oynayalım</button></div>`);
+  sheet(`<h2 class="love">Seni çok seviyorum ❤️</h2><p class="lovep">Sen olmasan cehennem olacak 4 ay, sayende hayatımın en güzel 4 ayı oldu.</p><p class="lovep q">Bu 4 ayı beraber 40 yıl yapalım mı?</p><div class="row yes"><button class="btn" data-x="yes">Evet ❤️</button><button class="btn" data-x="yes">Kesinlikle evet 💍</button></div>`);
+}
+function howTo(){
+  sheet(`<h2 class="love">40 yıl, söz! 💕</h2><p class="how">Şimdi bu soğuk odayı birlikte sıcacık bir yuvaya çevirelim. Alttaki <b>alet kutusu, el arabası, eşya kolisi ve temizlik kovasına</b> dokun. Aynı iki eşyayı birleştir, odadaki baloncukta isteneni yapıp <b>baloncuğa sürükle</b>.</p><div class="row yes"><button class="btn" data-x="start">Hadi oynayalım</button></div>`);
 }
 
 // yol gösteren el
